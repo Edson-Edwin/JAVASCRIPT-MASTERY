@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6-Day JavaScript Mastery Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #111118;
+    --border: #1e1e2e;
+    --accent1: #f7c948;
+    --accent2: #ff6b6b;
+    --accent3: #4ecdc4;
+    --accent4: #a78bfa;
+    --accent5: #f97316;
+    --accent6: #22d3ee;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(247,201,72,0.08), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(78,205,196,0.05), transparent);
+    pointer-events: none;
+  }
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    position: relative;
+  }
+  .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent1);
+    border: 1px solid var(--accent1);
+    padding: 4px 14px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  h1 span { color: var(--accent1); }
+  .subtitle {
+    font-family: 'Space Mono', monospace;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px 80px;
+  }
+  .day-card {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .day-card:hover { border-color: var(--accent); }
+  .day-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .day-header {
+    background: var(--card);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-number {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+  .day-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    flex: 1;
+  }
+  .topics-covered {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .day-body {
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    background: color-mix(in srgb, var(--card) 60%, transparent);
+  }
+  .section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 16px 18px;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .q-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .q-list li {
+    font-size: 0.82rem;
+    color: #c8c8d8;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .q-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .project-box {
+    grid-column: 1 / -1;
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 2px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .project-icon {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .project-title {
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .project-desc {
+    font-size: 0.83rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .progress-bar {
+    height: 2px;
+    background: var(--border);
+    margin-top: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+  }
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  @media(max-width:600px) {
+    .day-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">6-Day Sprint</div>
+  <h1>JavaScript <span>Mastery</span><br>Practice Plan</h1>
+  <p class="subtitle">// covering all topics · practice questions · mini projects</p>
+</header>
+
+<div class="container">
+
+  <!-- DAY 1 -->
+  <div class="day-card" style="--accent: var(--accent1)">
+    <div class="day-header">
+      <span class="day-number">DAY 01</span>
+      <div class="day-title">Foundations — Variables, Types, Operators & Conditionals</div>
+      <span class="topics-covered">PARTS 1 & 2</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:17%"></div></div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">Variables & Data Types</div>
+        <ul class="q-list">
+          <li>Declare a variable using <code>let</code>, <code>const</code>, and <code>var</code>. What's the difference between them?</li>
+          <li>Create variables for your name, age, isStudent (boolean), and height. Log each with a description using template literals.</li>
+          <li>What will <code>typeof null</code> return? What about <code>typeof NaN</code>? Explain why.</li>
+          <li>Predict the output: <code>let x = 5; x++; console.log(x); ++x; console.log(x);</code></li>
+          <li>What is <code>null</code> vs <code>undefined</code>? Write code demonstrating both.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Operators & Operations</div>
+        <ul class="q-list">
+          <li>Solve: <code>10 + "5"</code>, <code>"10" - 5</code>, <code>"5" * "3"</code>. What type coercion is happening?</li>
+          <li>Use the modulo operator to check if a number is even or odd. Log "Even" or "Odd".</li>
+          <li>Evaluate operator precedence: <code>2 + 3 * 4 - 1 / 2</code>. Show your manual calculation.</li>
+          <li>Write expressions using <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code> operators.</li>
+          <li>What does <code>NaN === NaN</code> return? How do you properly check for NaN?</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Strings & Template Literals</div>
+        <ul class="q-list">
+          <li>Create a string using template literals that embeds a math expression result.</li>
+          <li>Using comparison operators, compare two strings. How does JS compare strings?</li>
+          <li>What is the difference between <code>==</code> and <code>===</code>? Give 3 examples showing the difference.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Conditionals & Logic</div>
+        <ul class="q-list">
+          <li>Write an if/else if/else ladder that assigns a grade (A/B/C/D/F) based on a score.</li>
+          <li>Rewrite the grade calculator using a switch statement.</li>
+          <li>What are truthy and falsy values? List all 6 falsy values in JS.</li>
+          <li>Write a nested if-else that checks if a number is positive/negative AND even/odd.</li>
+          <li>Using logical operators (<code>&&</code>, <code>||</code>, <code>!</code>), write a condition that checks: user is logged in AND (is admin OR is premium member).</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <div class="project-icon">🧮</div>
+        <div>
+          <div class="project-title">Mini Challenge</div>
+          <div class="project-desc">Build a simple age classifier using console.log + alerts/prompts: Ask the user's age, then tell them if they're a child (&lt;13), teenager (13–17), adult (18–64), or senior (65+). Handle edge cases (negative numbers, non-numbers).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card" style="--accent: var(--accent2)">
+    <div class="day-header">
+      <span class="day-number">DAY 02</span>
+      <div class="day-title">Strings, Arrays & Loops</div>
+      <span class="topics-covered">PARTS 3 & 4</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:34%"></div></div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">String Methods</div>
+        <ul class="q-list">
+          <li>Given <code>" Hello World "</code>, use <code>.trim()</code>, <code>.toUpperCase()</code>, <code>.toLowerCase()</code>, and log results.</li>
+          <li>Use <code>.slice()</code> to extract the word "World" from <code>"Hello World"</code>.</li>
+          <li>Use <code>.replace()</code> to replace "cat" with "dog" in a sentence. Then try <code>.repeat()</code>.</li>
+          <li>Use <code>.indexOf()</code> and <code>.includes()</code> to search for a word in a sentence. What's the difference?</li>
+          <li>Chain at least 3 string methods together in one expression. Why does chaining work?</li>
+          <li>Strings are immutable — demonstrate this with a code example and explain what it means.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Arrays</div>
+        <ul class="q-list">
+          <li>Create an array of 5 fruits. Access the first, last, and middle element.</li>
+          <li>Use <code>.push()</code>, <code>.pop()</code>, <code>.shift()</code>, <code>.unshift()</code> — what does each do?</li>
+          <li>Use <code>.indexOf()</code> and <code>.includes()</code> on an array. How are these different from string versions?</li>
+          <li>Use <code>.slice()</code> to get elements from index 1 to 3 from an array of 6 items.</li>
+          <li>Use <code>.splice()</code> to remove 2 elements starting at index 2 and insert "new item" in their place.</li>
+          <li>Use <code>.sort()</code>, <code>.reverse()</code>, and <code>.concat()</code> on arrays. Note: why is <code>.sort()</code> unreliable for numbers?</li>
+          <li>Create a nested (2D) array and access a specific element from the inner array.</li>
+          <li>What is the difference between a const array and a regular array? Show that const arrays are mutable.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Loops</div>
+        <ul class="q-list">
+          <li>Write a for loop to print all odd numbers from 1 to 20.</li>
+          <li>Write a for loop to print the multiplication table of 7.</li>
+          <li>Use a while loop to simulate a countdown from 10 to 0.</li>
+          <li>Write a nested for loop to print a 5×5 star (*) grid.</li>
+          <li>Use <code>break</code> to stop a loop when a number divisible by 7 is found.</li>
+          <li>Use a for-of loop to iterate over an array and print each item with its index.</li>
+          <li>Use a for-of loop on a nested array to print each inner element.</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <div class="project-icon">📝</div>
+        <div>
+          <div class="project-title">Mini Challenge</div>
+          <div class="project-desc">Build a Todo List (console-based): Create an array of todos. Write a loop to print all todos with numbers. Allow "adding" a todo (push to array) and "removing" one by index (splice). Print the updated list after each operation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card" style="--accent: var(--accent3)">
+    <div class="day-header">
+      <span class="day-number">DAY 03</span>
+      <div class="day-title">Objects & Functions</div>
+      <span class="topics-covered">PARTS 5 & 6</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">Objects</div>
+        <ul class="q-list">
+          <li>Create an object literal for a "person" with name, age, job, and isMarried. Access values using both dot and bracket notation.</li>
+          <li>Add a new property to an existing object and update an existing one. Then delete a property.</li>
+          <li>Create a nested object (e.g., person with an address object inside). Access the city from the nested object.</li>
+          <li>Create an array of objects (e.g., 3 posts with title, content, likes). Loop through and print each post's title and likes.</li>
+          <li>Use <code>Math.floor()</code>, <code>Math.ceil()</code>, <code>Math.round()</code>, <code>Math.abs()</code>, and <code>Math.max()</code> with examples.</li>
+          <li>Generate a random integer between 1 and 100 using <code>Math.random()</code>.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Functions</div>
+        <ul class="q-list">
+          <li>Write a function that takes a name and returns "Hello, [name]!". Call it 3 times.</li>
+          <li>Write a function with 2 parameters that returns their sum. What happens if you call it with 1 argument? 3?</li>
+          <li>Write a function using the <code>return</code> keyword that calculates the area of a rectangle. Use the result in a template literal.</li>
+          <li>What is scope? Write an example showing a variable inside a function not being accessible outside (block scope).</li>
+          <li>Explain lexical scope with a nested function example.</li>
+          <li>Write a function expression and assign it to a variable. Can you call it before the assignment? (Hoisting test)</li>
+          <li>Write a higher-order function that takes another function as argument and calls it twice.</li>
+          <li>Write a function that returns another function (closure). Demonstrate that the inner function remembers the outer variable.</li>
+          <li>Add a method to an object that greets the user using the object's own <code>name</code> property.</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <div class="project-icon">🎯</div>
+        <div>
+          <div class="project-title">Mini Challenge</div>
+          <div class="project-desc">Guessing Game (console): Write a function that generates a random number 1–100. Use prompts to let the user guess. Tell them "Too high", "Too low", or "Correct!" and count how many guesses it took. Use a while loop + conditional logic.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card" style="--accent: var(--accent4)">
+    <div class="day-header">
+      <span class="day-number">DAY 04</span>
+      <div class="day-title">Modern JS — Arrow Functions, Array Methods, Spread & Destructuring</div>
+      <span class="topics-covered">PARTS 7 & 8</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">Arrow Functions & this</div>
+        <ul class="q-list">
+          <li>Rewrite these as arrow functions: a regular function that doubles a number, one that greets a name, one that returns true if a number is even.</li>
+          <li>Demonstrate implicit return: write a one-liner arrow function that squares a number.</li>
+          <li>What does <code>this</code> refer to in a regular function vs an arrow function inside an object? Show with code.</li>
+          <li>Use <code>try...catch</code> to handle a JSON.parse error gracefully. Print a friendly error message.</li>
+          <li>Use <code>setTimeout</code> to print a message after 2 seconds. Then use <code>setInterval</code> to print a message every second (stop it after 5 times using <code>clearInterval</code>).</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Higher-Order Array Methods</div>
+        <ul class="q-list">
+          <li>Given <code>[1,2,3,4,5,6]</code>, use <code>.map()</code> to create a new array where each number is squared.</li>
+          <li>Use <code>.filter()</code> to get only even numbers from the same array.</li>
+          <li>Use <code>.reduce()</code> to find the sum of <code>[10, 20, 30, 40]</code>. Then find the maximum value.</li>
+          <li>Use <code>.every()</code> to check if all numbers in an array are positive. Use <code>.some()</code> to check if any are over 100.</li>
+          <li>Chain <code>.filter()</code> and <code>.map()</code>: from a list of numbers, keep only those &gt;5, then double them.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Spread, Rest & Destructuring</div>
+        <ul class="q-list">
+          <li>Use spread to merge two arrays. Use it to copy an array (show that it's a new reference).</li>
+          <li>Use spread to merge two objects. What happens if both have the same key?</li>
+          <li>Use rest parameter to write a function that accepts any number of arguments and returns their sum.</li>
+          <li>Destructure an object: <code>const {name, age} = person</code>. Use a default value for a missing property.</li>
+          <li>Destructure an array: get the first two elements, skip the third, get the fourth.</li>
+          <li>Use destructuring in a function parameter to directly extract object properties.</li>
+          <li>Add a default parameter to a function. Show what happens when the argument is omitted.</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <div class="project-icon">⚡</div>
+        <div>
+          <div class="project-title">Mini Challenge</div>
+          <div class="project-desc">Student Report Card: Given an array of student objects (name, scores array), use .map() + .reduce() to compute each student's average, use .filter() to find students who passed (avg ≥ 50), and .sort() to rank them. Output a formatted report using template literals.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card" style="--accent: var(--accent5)">
+    <div class="day-header">
+      <span class="day-number">DAY 05</span>
+      <div class="day-title">DOM Manipulation & Events</div>
+      <span class="topics-covered">PARTS 9, 10 & 11</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:83%"></div></div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">DOM Selection & Manipulation</div>
+        <ul class="q-list">
+          <li>Select an element by ID, by class name, by tag name, and with querySelector/querySelectorAll. What are the differences?</li>
+          <li>Change the <code>textContent</code> and <code>innerHTML</code> of an element. What's the security risk with innerHTML?</li>
+          <li>Change an element's style using the style attribute. Then add/remove a CSS class using <code>classList.add()</code>, <code>.remove()</code>, <code>.toggle()</code>.</li>
+          <li>Change an element's attribute (e.g., <code>src</code> of an image, <code>href</code> of a link) using <code>setAttribute</code>.</li>
+          <li>Dynamically create a new <code>&lt;li&gt;</code> element, set its text, and append it to a <code>&lt;ul&gt;</code>. Then remove a specific element from the DOM.</li>
+          <li>Navigate the DOM: given a button inside a div, access the parent element and sibling elements.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Events</div>
+        <ul class="q-list">
+          <li>Add a click event listener to a button that changes the page background color.</li>
+          <li>What is event bubbling? Demonstrate it with a parent/child click listener. How do you stop it?</li>
+          <li>Use event delegation: add ONE listener to a <code>&lt;ul&gt;</code> that handles clicks on any <code>&lt;li&gt;</code> inside it.</li>
+          <li>Capture keyboard events — log which key was pressed. Detect if Enter was pressed in an input field.</li>
+          <li>Handle a form submit event. Prevent the default action. Extract values from input fields.</li>
+          <li>Use mouseenter and mouseleave events to create a hover effect without CSS :hover.</li>
+          <li>Add more than one event listener to one element. Can you remove a listener? Demonstrate it.</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <div class="project-icon">✅</div>
+        <div>
+          <div class="project-title">Mini Project — DOM Todo App</div>
+          <div class="project-desc">Build a Todo App in the browser: an input + button to add todos as &lt;li&gt; items to a list, a delete button on each todo (use event delegation), a toggle to mark complete (strikethrough), and a counter showing remaining todos. Style it with basic CSS.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card" style="--accent: var(--accent6)">
+    <div class="day-header">
+      <span class="day-number">DAY 06</span>
+      <div class="day-title">Async JS, Promises & APIs</div>
+      <span class="topics-covered">PARTS 12, 13 & 14</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">Call Stack & Promises</div>
+        <ul class="q-list">
+          <li>Explain the JS call stack. Trace the execution order of nested function calls on paper.</li>
+          <li>Why is JavaScript called single-threaded? What is the event loop?</li>
+          <li>What is callback hell? Show an example with 3 nested callbacks.</li>
+          <li>Create a Promise that resolves after 1 second with a value. Use <code>.then()</code> to log it.</li>
+          <li>Create a Promise that randomly resolves or rejects. Handle both cases with <code>.then()</code> and <code>.catch()</code>.</li>
+          <li>Chain 3 <code>.then()</code> calls where each transforms the data from the previous step.</li>
+          <li>Refactor a callback-based function to return a Promise instead.</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">Async / Await & JSON</div>
+        <ul class="q-list">
+          <li>Rewrite a Promise chain using <code>async/await</code>. Which is more readable?</li>
+          <li>Use <code>try...catch</code> inside an async function to handle rejections.</li>
+          <li>What is JSON? Convert a JS object to JSON string and back. Which methods do you use?</li>
+          <li>What's the difference between JSON and a JS object? List 3 syntax differences.</li>
+          <li>Access specific data from a JSON response (e.g., a user's name from a nested JSON structure).</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label">APIs & Fetch</div>
+        <ul class="q-list">
+          <li>What is an API? What is a REST API? What are the common HTTP verbs (GET, POST, PUT, DELETE)?</li>
+          <li>What are HTTP status codes? What do 200, 201, 400, 401, 404, 500 mean?</li>
+          <li>Use <code>fetch()</code> to make a GET request to a free API (e.g., <code>https://dog.ceo/api/breeds/image/random</code>). Log the response data.</li>
+          <li>Rewrite the fetch call using <code>async/await</code>. Add error handling with try/catch.</li>
+          <li>Add query strings to a URL to filter API results. What is a query string format?</li>
+          <li>Use Axios to make the same API call. How does Axios differ from fetch (auto JSON parsing)?</li>
+          <li>Add HTTP headers to a request. When would you need an Authorization header?</li>
+        </ul>
+      </div>
+      <div class="project-box">
+        <div class="project-icon">🌐</div>
+        <div>
+          <div class="project-title">Final Project — API Weather or Dog App</div>
+          <div class="project-desc">Build a browser app that: fetches data from a free public API (Dog CEO, OpenWeather, or JSONPlaceholder), displays the result in the DOM (image or text), includes a button to fetch new data, shows a loading state while fetching, and handles errors gracefully (show a user-friendly message). Use async/await + DOM manipulation skills from Day 5.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>// JavaScript · 6-Day Practice Plan · Web Development Track</footer>
+
+</body>
+</html>
